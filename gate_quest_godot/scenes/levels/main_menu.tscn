@@ -61,11 +61,13 @@ text = "Play Game"
 [node name="Invetory Button" type="Button" parent="UI/MainMenu/VBoxContainer" unique_id=1637926150]
 layout_mode = 2
 theme = ExtResource("1_fsby3")
+disabled = true
 text = "Inventory"
 
 [node name="Settings Button" type="Button" parent="UI/MainMenu/VBoxContainer" unique_id=117021062]
 layout_mode = 2
 theme = ExtResource("1_fsby3")
+disabled = true
 text = "Settings"
 
 [node name="Quit Button" type="Button" parent="UI/MainMenu/VBoxContainer" unique_id=2079597936]
@@ -74,6 +76,7 @@ theme = ExtResource("1_fsby3")
 text = "Quit"
 
 [node name="HSlider" type="HSlider" parent="UI/MainMenu/VBoxContainer" unique_id=704102608]
+visible = false
 layout_mode = 2
 theme = ExtResource("1_fsby3")
 value = 50.0

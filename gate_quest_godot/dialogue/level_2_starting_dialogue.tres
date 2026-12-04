@@ -4,11 +4,8 @@
 
 [resource]
 script = ExtResource("1_lcwos")
-text = "Hello how are you doing?"
+sentences = Array[String](["Hello, how are you?", "Ahh, don't care anyways", "Ha.. Ha.. Ha...ha"])
 option_a_text = "Good"
-has_option_a = true
 option_b_text = "Bad"
-has_option_b = true
 option_c_text = "Fuck u"
-has_option_c = true
 metadata/_custom_type_script = "uid://cl1lcc4lp2oh4"

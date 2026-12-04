@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Dialogue" format=3 uid="uid://cthkxucmdjtft"]
+
+[ext_resource type="Script" uid="uid://cl1lcc4lp2oh4" path="res://dialogue.gd" id="1_ycl0t"]
+
+[resource]
+script = ExtResource("1_ycl0t")
+sentences = Array[String](["Bomboclat"])
+option_a_text = "Good"
+option_b_text = "Bad"
+option_c_text = "Fuck u"
+metadata/_custom_type_script = "uid://cl1lcc4lp2oh4"

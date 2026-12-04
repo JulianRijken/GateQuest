@@ -100,6 +100,13 @@ MoSCoW
 14. Basis NPC
 15. Simple Dialogue
 
+- First build and page on itch io
+
+### temp lijst
+- alle levels speelbaar start tot einde
+- dialog
+
+
 ### Should
 1. Lore
 2. Health system
@@ -107,5 +114,7 @@ MoSCoW
 4. Level 1
 5. Level 2
 6. Settings
+7. Meer npcs
+8. Eind boss
 
 ... yet to be finished

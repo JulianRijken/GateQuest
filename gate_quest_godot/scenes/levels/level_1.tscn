@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://11w20fnkrdxi" path="res://scenes/falling_apple.tscn" id="10_iav0o"]
 [ext_resource type="Script" uid="uid://bbk0hbynmaxth" path="res://scenes/levels/hidden_area.gd" id="11_wtwp4"]
 [ext_resource type="PackedScene" uid="uid://cm51x3sk2dro0" path="res://scenes/npc_1.tscn" id="14_wtwp4"]
+[ext_resource type="Resource" uid="uid://cthkxucmdjtft" path="res://dialogue/test_dialogue.tres" id="16_bahl2"]
 [ext_resource type="PackedScene" uid="uid://b52smmqdevady" path="res://scenes/levels/gate.tscn" id="17_bahl2"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_6761a"]
@@ -282,6 +283,10 @@ position_smoothing_enabled = true
 
 [node name="NPC1" parent="." unique_id=1487969349 instance=ExtResource("14_wtwp4")]
 position = Vector2(-72, 0)
+
+[node name="NPC2" parent="." unique_id=340014486 instance=ExtResource("14_wtwp4")]
+position = Vector2(16, 0)
+dialogue = ExtResource("16_bahl2")
 
 [node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=1875528933]
 position = Vector2(911, -123)
