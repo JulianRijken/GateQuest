@@ -1,8 +1,10 @@
 extends Node2D
 
 @onready var canvas_layer: CanvasLayer = $CanvasLayer
-@onready var label: RichTextLabel = $CanvasLayer/MarginContainer/Panel/MarginContainer/RichTextLabel
+@onready var full_text_label: RichTextLabel = $CanvasLayer/MarginContainer/Panel/MarginContainer/FullText
+@onready var options_container: DialogueOptions =  $CanvasLayer/MarginContainer/Panel/MarginContainer/Options
 @onready var audio: AudioStreamPlayer2D = $AudioStreamPlayer2D
+
 
 # todo, play sound randomly
 @export var type_sound : AudioStream
@@ -13,7 +15,7 @@ extends Node2D
 var is_talking : bool
 var skip_talking: bool
 
-signal next_sentence
+signal interact
 
 func _ready() -> void:
 	canvas_layer.visible = false
@@ -33,7 +35,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if is_talking:
 			skip_talking = true
 		else:
-			next_sentence.emit()
+			interact.emit()
 
 func start_dialoguing(dialogue: Dialogue) -> bool:
 	
@@ -42,12 +44,25 @@ func start_dialoguing(dialogue: Dialogue) -> bool:
 	
 	set_dialoguing(true)
 
-	for dialogue_statement : DialogueStatement in dialogue.statements:
-		if dialogue_statement is DialogueStatementSentence:
-			await start_talking(dialogue_statement.sentence, dialogue.typing_speed)
-			await next_sentence
-		#elif dialogue_statement is DialogueStatementQuestions:
-			
+	for dialogue_element : DialogueElement in dialogue.statements:
+		
+		# Hide all other statements
+		full_text_label.visible = false
+		options_container.visible = false
+	
+		if dialogue_element is DialogueElementSentence: # Sentence
+			full_text_label.visible = true
+			await start_talking(dialogue_element.sentence, dialogue.typing_speed)
+			await interact
+		elif dialogue_element is DialogueElementOptions: # Options
+			options_container.visible = true
+			options_container.show_options(dialogue_element)
+			await interact
+			options_container.visible = false
+			full_text_label.visible = true
+			var selectedOption = dialogue_element.options[options_container.selected]
+			await start_talking(selectedOption.response, dialogue.typing_speed)
+			await interact
 
 	set_dialoguing(false)
 	return true
@@ -58,7 +73,7 @@ func start_talking(sentence_to_speak: String, typing_speed: float):
 
 	var speech_delay : float = 0
 
-	label.clear()
+	full_text_label.clear()
 
 	for i in sentence_to_speak.length():
 		if skip_talking == false:
@@ -66,7 +81,7 @@ func start_talking(sentence_to_speak: String, typing_speed: float):
 
 		var character_to_speak := sentence_to_speak[i]
 
-		label.append_text(character_to_speak)
+		full_text_label.append_text(character_to_speak)
 		audio.stream = type_sound
 		audio.play()
 

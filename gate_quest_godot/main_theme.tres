@@ -84,6 +84,13 @@ corner_radius_bottom_right = 30
 corner_radius_bottom_left = 30
 shadow_offset = Vector2(30, 30)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_52mx2"]
+bg_color = Color(0.19232133, 0.19232136, 0.19232133, 1)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+
 [resource]
 default_font = ExtResource("1_470mv")
 Button/colors/font_color = Color(1, 1, 1, 1)
@@ -98,3 +105,4 @@ HSlider/icons/grabber_highlight = SubResource("CompressedTexture2D_a2l2q")
 HSlider/styles/grabber_area = SubResource("StyleBoxFlat_0omi4")
 HSlider/styles/grabber_area_highlight = null
 Panel/styles/panel = SubResource("StyleBoxFlat_58jnp")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_52mx2")

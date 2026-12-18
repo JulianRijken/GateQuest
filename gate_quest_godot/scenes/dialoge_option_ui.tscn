@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://bqhp2pe10bs6o"]
+
+[ext_resource type="Texture2D" uid="uid://d02xn3tvt73p8" path="res://assets/sprites/slider_grabber.png" id="1_7kyys"]
+[ext_resource type="Script" uid="uid://cjta2v5wd0ea" path="res://scenes/dialoge_option.gd" id="2_0gs21"]
+[ext_resource type="Theme" uid="uid://0svvhpxy1ejb" path="res://main_theme.tres" id="2_kbxr8"]
+
+[sub_resource type="Animation" id="Animation_kbxr8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer/SplitContainer/Selected:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_7kyys"]
+resource_name = "dialoge_option_selected"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer/SplitContainer/Selected:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.49747366, 0.49747366, 0.49747366, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kbxr8"]
+_data = {
+&"RESET": SubResource("Animation_kbxr8"),
+&"dialoge_option_selected": SubResource("Animation_7kyys")
+}
+
+[node name="Option" type="PanelContainer" unique_id=609881347]
+custom_minimum_size = Vector2(0, 60)
+offset_right = 400.0
+offset_bottom = 60.0
+theme = ExtResource("2_kbxr8")
+script = ExtResource("2_0gs21")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1723430863]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="SplitContainer" type="SplitContainer" parent="MarginContainer" unique_id=2122847575]
+layout_mode = 2
+
+[node name="Selected" type="TextureRect" parent="MarginContainer/SplitContainer" unique_id=1325832565]
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("1_7kyys")
+stretch_mode = 4
+
+[node name="Text" type="RichTextLabel" parent="MarginContainer/SplitContainer" unique_id=2087002386]
+layout_mode = 2
+theme = ExtResource("2_kbxr8")
+theme_override_font_sizes/normal_font_size = 20
+text = "Option. Bla bla bla"
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1061047562]
+libraries/ = SubResource("AnimationLibrary_kbxr8")

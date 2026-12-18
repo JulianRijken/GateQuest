@@ -4,7 +4,8 @@
 
 [resource]
 script = ExtResource("1_lcwos")
-sentences = Array[String](["Hello, how are you?", "Ahh, don't care anyways", "Ha.. Ha.. Ha...ha"])
+statements = null
+typing_speed = null
 option_a_text = "Good"
 option_b_text = "Bad"
 option_c_text = "Fuck u"
