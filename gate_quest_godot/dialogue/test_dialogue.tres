@@ -1,48 +1,41 @@
 [gd_resource type="Resource" script_class="Dialogue" format=3 uid="uid://cthkxucmdjtft"]
 
 [ext_resource type="Script" uid="uid://cl1lcc4lp2oh4" path="res://dialogue.gd" id="1_ycl0t"]
-[ext_resource type="Script" uid="uid://1ox0nrfign66" path="res://dialogue_statement.gd" id="2_vs435"]
-[ext_resource type="Script" uid="uid://cktqw6g0vqa52" path="res://dialogue_statement_question.gd" id="4_kqe5c"]
-[ext_resource type="Script" uid="uid://5dlrgncyrqu7" path="res://dialogue_statement_sentence.gd" id="4_rafbd"]
-[ext_resource type="Script" uid="uid://ca72mnva58wga" path="res://dialogue_statement_questions.gd" id="5_kqe5c"]
+[ext_resource type="Script" path="res://dialogue_statement.gd" id="2_vs435"]
+[ext_resource type="Script" path="res://dialogue_statement_question.gd" id="4_kqe5c"]
+[ext_resource type="Script" path="res://dialogue_statement_sentence.gd" id="4_rafbd"]
+[ext_resource type="Script" path="res://dialogue_statement_questions.gd" id="5_kqe5c"]
 
 [sub_resource type="Resource" id="Resource_vs435"]
 script = ExtResource("4_rafbd")
 sentence = "Hey I am a npc!"
-metadata/_custom_type_script = "uid://5dlrgncyrqu7"
 
 [sub_resource type="Resource" id="Resource_kqe5c"]
 script = ExtResource("4_rafbd")
 sentence = "How are you doing?"
-metadata/_custom_type_script = "uid://5dlrgncyrqu7"
 
 [sub_resource type="Resource" id="Resource_4n5k6"]
 script = ExtResource("4_kqe5c")
 option = "Good!"
 response = "That's good to know!"
-metadata/_custom_type_script = "uid://cktqw6g0vqa52"
 
 [sub_resource type="Resource" id="Resource_rs6w3"]
 script = ExtResource("4_kqe5c")
 option = "Bad :("
 response = "Bummer lol"
-metadata/_custom_type_script = "uid://cktqw6g0vqa52"
 
 [sub_resource type="Resource" id="Resource_17y2h"]
 script = ExtResource("4_kqe5c")
 option = "Why do you ask?"
 response = "Why not?"
-metadata/_custom_type_script = "uid://cktqw6g0vqa52"
 
 [sub_resource type="Resource" id="Resource_akbfa"]
 script = ExtResource("5_kqe5c")
 question = Array[ExtResource("4_kqe5c")]([SubResource("Resource_4n5k6"), SubResource("Resource_rs6w3"), SubResource("Resource_17y2h")])
-metadata/_custom_type_script = "uid://ca72mnva58wga"
 
 [sub_resource type="Resource" id="Resource_kftpk"]
 script = ExtResource("4_rafbd")
 sentence = "Ok, whatever, bye!"
-metadata/_custom_type_script = "uid://5dlrgncyrqu7"
 
 [resource]
 script = ExtResource("1_ycl0t")
