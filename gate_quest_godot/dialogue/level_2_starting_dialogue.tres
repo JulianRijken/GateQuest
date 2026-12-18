@@ -1,12 +1,102 @@
 [gd_resource type="Resource" script_class="Dialogue" format=3 uid="uid://bilwdcyrsa5ln"]
 
 [ext_resource type="Script" uid="uid://cl1lcc4lp2oh4" path="res://dialogue.gd" id="1_lcwos"]
+[ext_resource type="Script" uid="uid://1ox0nrfign66" path="res://dialogue_element.gd" id="2_hslxc"]
+[ext_resource type="Script" uid="uid://5dlrgncyrqu7" path="res://dialogue_element_sentence.gd" id="3_maot1"]
+[ext_resource type="Script" uid="uid://cktqw6g0vqa52" path="res://dialogue_element_option.gd" id="4_7xqqg"]
+[ext_resource type="Script" uid="uid://ca72mnva58wga" path="res://dialogue_element_options.gd" id="5_nx76k"]
+
+[sub_resource type="Resource" id="Resource_fdqe2"]
+script = ExtResource("3_maot1")
+sentence = "Wow! You actually opened the door?? No one has been able to for years! You must be someone of great competence."
+metadata/_custom_type_script = "uid://5dlrgncyrqu7"
+
+[sub_resource type="Resource" id="Resource_8drpm"]
+script = ExtResource("3_maot1")
+sentence = "What do you think of applying to be the princess’s knight? I think you could do it!"
+metadata/_custom_type_script = "uid://5dlrgncyrqu7"
+
+[sub_resource type="Resource" id="Resource_af64i"]
+script = ExtResource("3_maot1")
+sentence = "You see, after the war with the eastern kingdom, we’re lost most of our knights. And the princess is about to be in grave peril. The time of her kidnapping is almost upon us!"
+metadata/_custom_type_script = "uid://5dlrgncyrqu7"
+
+[sub_resource type="Resource" id="Resource_kvcpq"]
+script = ExtResource("4_7xqqg")
+option = "Almost upon us? You mean you know it’s going to happen?"
+response = "That’s right! It happens every time. When the princess of the land turns eighteen, she’ll be kidnapped. :D Which is why you’ll need to save her!"
+metadata/_custom_type_script = "uid://cktqw6g0vqa52"
+
+[sub_resource type="Resource" id="Resource_eycoo"]
+script = ExtResource("4_7xqqg")
+option = "Kidnapped?? Sounds dangerous."
+response = "Oh that it is, for sure! That’s why she needs to be saved."
+metadata/_custom_type_script = "uid://cktqw6g0vqa52"
+
+[sub_resource type="Resource" id="Resource_hslxc"]
+script = ExtResource("4_7xqqg")
+option = "Jeez, good luck man. Hope she’ll be okay."
+response = " She’ll only be okay with a brave knight there to save her. And that could well be you!"
+metadata/_custom_type_script = "uid://cktqw6g0vqa52"
+
+[sub_resource type="Resource" id="Resource_ocvoe"]
+script = ExtResource("5_nx76k")
+options = Array[ExtResource("4_7xqqg")]([SubResource("Resource_kvcpq"), SubResource("Resource_eycoo"), SubResource("Resource_hslxc")])
+metadata/_custom_type_script = "uid://ca72mnva58wga"
+
+[sub_resource type="Resource" id="Resource_maot1"]
+script = ExtResource("3_maot1")
+sentence = "If you do, you will be granted the grand honor of becoming her personal guard!"
+metadata/_custom_type_script = "uid://5dlrgncyrqu7"
+
+[sub_resource type="Resource" id="Resource_7xqqg"]
+script = ExtResource("4_7xqqg")
+option = "You’re saying, you think I could be that knight?"
+response = "That’s right! So, what do you say? Will you sign up?"
+metadata/_custom_type_script = "uid://cktqw6g0vqa52"
+
+[sub_resource type="Resource" id="Resource_nx76k"]
+script = ExtResource("4_7xqqg")
+option = "Wow, becoming her personal guard? That sure is a prize."
+response = "That it is indeed! So, what do you say? Will you sign up?"
+metadata/_custom_type_script = "uid://cktqw6g0vqa52"
+
+[sub_resource type="Resource" id="Resource_7bsav"]
+script = ExtResource("4_7xqqg")
+option = "Personal guard?? What if I don’t want to become a personal guard?"
+response = "Haha! You’re so funny! Who wouldn’t want to become the princess’s personal guard? So, what do you say? Will you sign up?"
+metadata/_custom_type_script = "uid://cktqw6g0vqa52"
+
+[sub_resource type="Resource" id="Resource_af3si"]
+script = ExtResource("5_nx76k")
+options = Array[ExtResource("4_7xqqg")]([SubResource("Resource_7xqqg"), SubResource("Resource_nx76k"), SubResource("Resource_7bsav")])
+metadata/_custom_type_script = "uid://ca72mnva58wga"
+
+[sub_resource type="Resource" id="Resource_e0aii"]
+script = ExtResource("4_7xqqg")
+option = "I guess I can give it a go."
+response = "Alright! If you follow this path, you’ll make it to where you need to be."
+metadata/_custom_type_script = "uid://cktqw6g0vqa52"
+
+[sub_resource type="Resource" id="Resource_mogta"]
+script = ExtResource("4_7xqqg")
+option = "Of course! Knight to the rescue!"
+response = "Alright! If you follow this path, you’ll make it to where you need to be."
+metadata/_custom_type_script = "uid://cktqw6g0vqa52"
+
+[sub_resource type="Resource" id="Resource_phjoq"]
+script = ExtResource("4_7xqqg")
+option = "Do I really have to? (Yes, you do.)"
+response = "Alright! If you follow this path, you’ll make it to where you need to be."
+metadata/_custom_type_script = "uid://cktqw6g0vqa52"
+
+[sub_resource type="Resource" id="Resource_reft1"]
+script = ExtResource("5_nx76k")
+options = Array[ExtResource("4_7xqqg")]([SubResource("Resource_e0aii"), SubResource("Resource_mogta"), SubResource("Resource_phjoq")])
+metadata/_custom_type_script = "uid://ca72mnva58wga"
 
 [resource]
 script = ExtResource("1_lcwos")
-statements = null
+statements = Array[ExtResource("2_hslxc")]([SubResource("Resource_fdqe2"), SubResource("Resource_8drpm"), SubResource("Resource_af64i"), SubResource("Resource_ocvoe"), SubResource("Resource_maot1"), SubResource("Resource_af3si"), SubResource("Resource_reft1")])
 typing_speed = null
-option_a_text = "Good"
-option_b_text = "Bad"
-option_c_text = "Fuck u"
 metadata/_custom_type_script = "uid://cl1lcc4lp2oh4"
