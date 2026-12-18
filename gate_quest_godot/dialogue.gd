@@ -1,7 +1,11 @@
 extends Resource
 class_name Dialogue
 
-@export var sentences : Array[String]
+@export var statements : Array[DialogueStatement]
+
+
+
+
 @export var audio : AudioStream
 
 # Characters Per Second
