@@ -42,12 +42,17 @@ func start_dialoguing(dialogue: Dialogue) -> bool:
 	
 	set_dialoguing(true)
 
-	for sentence_to_speak : String in dialogue.sentences:
-		await start_talking(sentence_to_speak, dialogue.typing_speed)
-		await next_sentence
+	for dialogue_statement : DialogueStatement in dialogue.statements:
+		if dialogue_statement is DialogueStatementSentence:
+			await start_talking(dialogue_statement.sentence, dialogue.typing_speed)
+			await next_sentence
+		#elif dialogue_statement is DialogueStatementQuestions:
+			
 
 	set_dialoguing(false)
 	return true
+
+#func present_options(options: DialogueStatementQuestions)
 
 func start_talking(sentence_to_speak: String, typing_speed: float):
 
